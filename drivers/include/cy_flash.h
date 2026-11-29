@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_flash.h
-* \version 3.150.1
+* \version 3.150.2
 *
 * Provides the API declarations of the Flash driver.
 *
@@ -46,6 +46,14 @@
 * and the requested SROM function is executed. The operation status is returned
 * to the driver context and a release interrupt is triggered.
 *
+* \note The IPC-based system call mechanism described above, and all other
+* references to the CM4 core and IPC in this section, apply to CAT1A
+* (PSOC&trade; 6) and CAT1C devices only. CAT1B (PSOC&trade; C3 family) devices
+* use a single Cortex-M33 core - there is no CM4 core
+* and no IPC channel involved. Flash operations on CAT1B devices are executed
+* directly through ROM boot code calls made by the active core.
+* See \ref group_flash_config_cat1b for details specific to CAT1B devices.
+*
 * Writing to flash can take up to 20 milliseconds. During this time,
 * the device should not be reset (including XRES pin, software  reset, and
 * watchdog) or unexpected changes may be made to portions of the flash.
@@ -62,6 +70,13 @@
 * into four equal sectors, you may edit the linker script to place the code
 * into neighboring sectors. For example, use sectors number 0 and 1 for code
 * and sectors 2 and 3 for data storage.
+* <b>Note:</b> this Read while Write / neighboring-sector consideration
+* applies to multi-core <b>CAT1A and CAT1C</b> devices only. CAT1B devices
+* have a single core, so there are no other-core accesses to consider; see
+* \ref group_flash_config_cat1b_bank_mode for the equivalent CAT1B behavior
+* (no partial Read-while-Write benefit in Single Bank mode; Dual Bank mode
+* allows reading/executing from the active bank while writing the inactive
+* one).
 *
 * \section group_flash_configuration Configuration Considerations
 *
@@ -125,7 +140,11 @@
 * flash memory region is split into two half banks. One is called Logical Bank 0 and the other is called Logical Bank 1
 * User will be able to read from a different logical bank while writing to one logical bank.
 *
-* For CAT1C devices Erase ROW is not supported. User has to erase the entire sector before writing to the sector.
+* For CAT1C devices, erasing an individual flash row is not supported - only
+* sector-level and bulk erase are available (\ref Cy_Flash_EraseSector,
+* Cy_Flash_EraseAll). A row can still be programmed/written on its own once
+* its containing sector has been erased; the user must erase the entire
+* sector before programming any row within it.
 *
 * CM7 cores in CAT1C devices support Data Cache. Data Cache line is 32 bytes.
 * User needs to make sure that the pointer passed to the following functions points to 32 byte aligned data.
@@ -249,6 +268,167 @@
 * For more information, refer to the <b>Middleware/Infineon Em_EEPROM Middleware
 * Library</b> section of the PDL documentation.
 *
+* \subsection group_flash_config_cat1b CAT1B (PSOC&trade; C3) Devices
+*
+* CAT1B devices (for example the PSOC&trade; C3 psc3xx family) use a single Cortex-M33 core. There is no CM0+/CM4 core split and
+* no Inter-processor communication (IPC) channel involved in Flash operations.
+* All Flash API calls described in this file are executed directly by ROM boot
+* code on the same core that calls them. References elsewhere in this section
+* to the CM4 core, IPC channels, and Cy_SysEnableCM4()/Cy_SysDisableCM4() apply
+* only to CAT1A/CAT1C devices and do not apply to CAT1B.
+*
+* \subsubsection group_flash_config_cat1b_init Initialization
+* \ref Cy_Flash_Init "Cy_Flash_Init(refresh_enable)" must be called once before
+* the first Flash read/write/erase operation. In addition to setting up the
+* row-refresh feature (see \ref Cy_Flash_Refresh, \ref Cy_Flash_Is_Refresh_Required),
+* this function:
+* -# Configures and enables the Flash Macro NVIC interrupt
+*    (<b>cpuss_interrupt_fm_cbus_IRQn</b>). The ROM boot code uses this
+*    interrupt internally to advance the Flash Macro state machine while an
+*    Erase/Program/Write operation is in progress.
+* -# Globally enables interrupts on the core (equivalent to calling
+*    <b>__enable_irq()</b>).
+*
+* \subsubsection group_flash_config_cat1b_blocking Blocking operations
+* Cy_Flash_EraseRow(), Cy_Flash_WriteRow(), and Cy_Flash_ProgramRow() do not
+* return until the operation has fully completed. Internally, the ROM Flash
+* API waits for the Flash Macro state machine to finish, and that state
+* machine only advances while the Flash Macro interrupt configured by
+* Cy_Flash_Init() is able to fire. <b>Global interrupts must remain enabled
+* for the entire duration of a Blocking Flash API call</b> - do not call
+* these functions from inside a critical section (for example between
+* Cy_SysLib_EnterCriticalSection() and Cy_SysLib_ExitCriticalSection()) or
+* with the Flash Macro interrupt masked, otherwise the call will not return.
+*
+* \subsubsection group_flash_config_cat1b_nonblocking Non-blocking operations
+* Cy_Flash_StartEraseRow(), Cy_Flash_StartWrite(), and Cy_Flash_StartProgram()
+* return immediately with CY_FLASH_DRV_OPERATION_STARTED. The same Flash
+* Macro interrupt configured by Cy_Flash_Init() continues to advance the
+* operation asynchronously while the application performs other work. Call
+* Cy_Flash_IsOperationComplete() periodically to detect completion - it
+* returns CY_FLASH_DRV_OPCODE_BUSY while the operation is still in progress.
+*
+* Optionally, register up to three callbacks with Cy_Flash_RegisterCallback()
+* (see \ref cy_stc_flash_callback_t): one invoked before the operation starts,
+* one right after it starts, and one once it completes. These callbacks run
+* in the Flash Macro interrupt context, so keep them short and do not call
+* other Flash driver API functions from within them.
+*
+* As with Blocking operations, the Flash Macro interrupt must stay enabled
+* while a Non-blocking operation is pending; masking it, or keeping global
+* interrupts disabled for an extended period, stalls the internal state
+* machine and delays completion indefinitely. This is independently confirmed
+* by the Emulated EEPROM (Em_EEPROM) middleware documentation for PSOC&trade;
+* Control (PSC3/PSC3M8) devices, which states that interrupts must remain
+* enabled for the duration of a non-blocking NVM write/erase.
+* <b>Note:</b> the Flash/SROM design documentation itself states that it is
+* not known whether a Flash operation may safely be interrupted by other,
+* unrelated, customer interrupts while it is in progress. Until that is
+* clarified, avoid nesting other interrupts on top of an in-progress Flash
+* operation where possible, and keep callbacks registered via
+* Cy_Flash_RegisterCallback() as short as possible; treat the "keep
+* interrupts enabled" rule above as the safe baseline in the meantime.
+* <b>Note:</b> the interrupt vector table (and the Flash Macro interrupt
+* handler it points to) must not be located in the flash sector that is
+* currently being written, programmed, or refreshed - that sector is not
+* available for code fetches while the operation is in progress.
+* Implementing the handler in RAM is one way to satisfy this for
+* applications that may update their own sector containing the vector table.
+*
+* \subsubsection group_flash_config_cat1b_row_api Supported API subset
+* CAT1B devices support row-level Flash operations only:
+* Cy_Flash_EraseRow()/Cy_Flash_WriteRow()/Cy_Flash_ProgramRow() and their
+* Start* / non-blocking counterparts, plus Cy_Flash_RowChecksum() and
+* Cy_Flash_CalculateHash() (computed locally, without using the Flash Macro
+* interrupt). Sector- and subsector-level erase APIs (Cy_Flash_EraseSector(),
+* Cy_Flash_EraseSubsector(), and their Start* counterparts), and the per-region
+* Cy_Flashc_SetWorkBankMode()/Cy_Flashc_SetMainBankMode()/
+* Cy_Flashc_SetMain_Flash_Mapping()/Cy_Flashc_SetWork_Flash_Mapping() dual-bank
+* control APIs, are CAT1A/CAT1C-only and are not available on CAT1B. CAT1B has
+* its own, different, Single/Dual Bank mode control API - see
+* \ref group_flash_config_cat1b_bank_mode.
+*
+* \subsubsection group_flash_config_cat1b_bank_mode Single Bank vs. Dual Bank mode
+* The MAIN and WORK flash regions on CAT1B devices can each be used in Single
+* Bank mode or Dual Bank mode:
+* - In <b>Single Bank mode</b> (the default) a region is a single, contiguous
+*   array: the logical address seen by the CPU always maps to the same
+*   physical flash. There is no spare physical half to execute from while the
+*   other half is being written, so a Flash write/erase anywhere in the
+*   region blocks execution from (and read access to) the <b>entire</b>
+*   region for the duration of the operation - there is no partial
+*   Read-while-Write benefit.
+* - In <b>Dual Bank mode</b> a region is split into two physical halves
+*   (Bank 0 / Bank 1). One half is the active bank the CPU currently executes
+*   from/reads, the other is the inactive bank, which can be written/erased
+*   (for example to stage a new firmware image or store data) without
+*   blocking execution from the active bank. The two halves can then be
+*   swapped - see \ref Cy_Flashc_Dual_Bank_Mode_Enable,
+*   \ref Cy_Flashc_Dual_Bank_Mode_Disable and
+*   \ref cy_en_flash_dual_bank_mapping_t (independent Mapping A / Mapping B
+*   selection for the MAIN and WORK regions) - which is what makes seamless,
+*   "OTA-style" firmware updates possible: write the new image into the
+*   inactive bank, then switch the mapping to make it the active one.
+*
+* A typical live-update convention reserves a Flash row near the start of
+* each bank for a small counter guarded by a fixed validity tag. Application
+* (or bootloader) code increments its own bank's counter once it has finished
+* writing a new, valid image to that bank; at the next boot, whichever code
+* decides which bank to run from compares the two counters (treating a
+* missing/invalid tag as "older") and runs from the bank with the higher
+* counter. The exact row offset and tag value used by any particular
+* bootloader are implementation details of that boot flow, not part of this
+* Flash driver's API.
+*
+* \note Do not confuse this runtime bank-mode/mapping register
+*       (\ref Cy_Flashc_Dual_Bank_Mode_Enable) with the persistent boot-sector
+*       configuration stored in SFLASH, which is set at provisioning time and
+*       determines which physical sector the CPU fetches its reset vector
+*       from on power-up; unlike the runtime register, it does not change at
+*       runtime.
+*
+* \note <b>Bank</b> (Bank 0 / Bank 1, meaningful only in Dual Bank mode) and
+*       <b>Sector</b> (a fixed-size physical subdivision of flash that exists
+*       regardless of bank mode, used for sector-erase and for the
+*       row-refresh feature) are different, unrelated concepts. The
+*       recommendation to avoid frequent writes to a specific part of flash
+*       described in \ref group_flash_config_cat1b_refresh applies to a
+*       specific <b>sector</b> (the one containing SFLASH) - it is unrelated
+*       to Bank 0/Bank 1 of a Dual Bank region.
+*
+* \subsubsection group_flash_config_cat1b_refresh Flash row refresh
+* Flash cells slowly degrade with repeated writes: if a row is written more
+* than 100,000 times, subsequent reads of that row may return errors. The
+* row-refresh feature works around this by periodically rewriting
+* ("refreshing") a row's data through an internal scratch-row mechanism
+* before this limit is reached.
+* - Call \ref Cy_Flash_Init "Cy_Flash_Init(true)" to enable the refresh
+*   feature; this also recovers any refresh operation left incomplete by a
+*   previous reset.
+* - \ref Cy_Flash_Is_Refresh_Required checks whether any tracked row
+*   currently needs a refresh.
+* - \ref Cy_Flash_Refresh performs a blocking refresh of the row containing
+*   the given address; \ref Cy_Flash_Refresh_Start is the non-blocking
+*   equivalent, polled via Cy_Flash_IsOperationComplete() the same way as the
+*   other non-blocking operations (see \ref group_flash_config_cat1b_nonblocking).
+* - Refresh is <b>not available</b> for the flash sector that physically
+*   contains SFLASH (Sector 1); that sector must be left immutable.
+* - When the refresh feature is enabled, every row reserves an extra 16 bytes
+*   for refresh bookkeeping - plan row/application data layout accordingly
+*   (see the <b>CY_IP_MXS40FLASHC</b> note earlier in this section).
+*
+* \note SFLASH is physically located in Sector 1 (not Sector 0), and writes
+*       to Sector 1 cause a program-disturb effect on the SFLASH content
+*       stored there, in addition to refresh not being available for that
+*       sector at all. For this reason, any flash write operations where a
+*       high write count is expected - this is not exclusive to the
+*       Emulated EEPROM (Em_EEPROM) middleware, it applies to any
+*       application-level write API used in this way - must target Sector 0,
+*       not Sector 1. This is a Sector-level restriction, unrelated to the
+*       Bank 0/Bank 1 split described in \ref group_flash_config_cat1b_bank_mode.
+*       Refer to the Em_EEPROM middleware documentation for its specific
+*       placement rules.
+*
 * \section group_flash_more_information More Information
 *
 * See the technical reference manual (TRM) for more information about the Flash
@@ -258,6 +438,17 @@
 *
 * <table class="doxtable">
 *   <tr><th>Version</th><th style="width: 52%;">Changes</th><th>Reason for Change</th></tr>
+*   <tr>
+*     <td>3.150.2</td>
+*     <td>Added \ref group_flash_config_cat1b describing Blocking and
+*         Non-blocking Flash operations, interrupt setup requirements, the
+*         supported API subset, Single/Dual Bank mode
+*         (\ref group_flash_config_cat1b_bank_mode), and the row-refresh
+*         feature (\ref group_flash_config_cat1b_refresh) for CAT1B
+*         (PSOC&trade; C3) devices. Scoped existing CM4/IPC references to
+*         CAT1A/CAT1C devices.</td>
+*     <td>Documentation update.</td>
+*   </tr>
 *   <tr>
 *     <td>3.150.1</td>
 *     <td>Updated driver documentation text.</td>

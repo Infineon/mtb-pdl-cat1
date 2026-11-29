@@ -87,12 +87,13 @@ $(document).ready(function(){initNavTree('group__group__lvd__ht__functions__sysp
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 class="groupheader">General Description</h2>
-<p>The driver supports SysPm callback for Deep Sleep transition. </p>
+<p>The driver provides a SysPm callback for Deep Sleep transition. </p>
+<p>The LVD configuration is retained in Deep Sleep, so the callback performs no action. Retained for backward compatibility. </p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:gaaee92bfd72c18359ea768cdce89cf405"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__group__syspm__data__enumerates.html#ga601b1cb722cb091133caf33d8ab235ca">cy_en_syspm_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__lvd__ht__functions__syspm__callback.html#gaaee92bfd72c18359ea768cdce89cf405">Cy_LVD_HT_DeepSleepCallback</a> (<a class="el" href="structcy__stc__syspm__callback__params__t.html">cy_stc_syspm_callback_params_t</a> *callbackParams, <a class="el" href="group__group__syspm__data__enumerates.html#gae06cd8869fe61d709ad6145ca9f3cd63">cy_en_syspm_callback_mode_t</a> <a class="el" href="group__group__ipc__bt__data__structures.html#ga37e90f5e3bd99fac2021fb3a326607d4">mode</a>)</td></tr>
-<tr class="memdesc:gaaee92bfd72c18359ea768cdce89cf405"><td class="mdescLeft">&#160;</td><td class="mdescRight">When this function is registered by <a class="el" href="group__group__syspm__functions__callback.html#ga0d58b00c8dc764a6371590f70e2f73c7">Cy_SysPm_RegisterCallback</a> - it automatically enables the LVD after wake up from Deep-Sleep mode.  <a href="#gaaee92bfd72c18359ea768cdce89cf405">More...</a><br /></td></tr>
+<tr class="memdesc:gaaee92bfd72c18359ea768cdce89cf405"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deep Sleep callback of the LVD HT driver.  <a href="#gaaee92bfd72c18359ea768cdce89cf405">More...</a><br /></td></tr>
 <tr class="separator:gaaee92bfd72c18359ea768cdce89cf405"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
@@ -122,7 +123,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>When this function is registered by <a class="el" href="group__group__syspm__functions__callback.html#ga0d58b00c8dc764a6371590f70e2f73c7">Cy_SysPm_RegisterCallback</a> - it automatically enables the LVD after wake up from Deep-Sleep mode. </p>
+<p>Deep Sleep callback of the LVD HT driver. </p>
+<p>The LVD configuration registers are retained in Deep Sleep, the LVDs automatically return to their configured state after wakeup. No action is required from this callback. An LVD that must operate during Deep Sleep is configured by <a class="el" href="group__group__lvd__ht__functions.html#gae9e96a6744bad482ec8247f6139b7f98">Cy_LVD_HT_DeepSleepEnable</a>.</p>
+<dl class="section note"><dt>Note</dt><dd>This function performs no action and is retained for backward compatibility.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">callbackParams</td><td>The pointer to the callback parameters structure, see <a class="el" href="structcy__stc__syspm__callback__params__t.html">cy_stc_syspm_callback_params_t</a>.</td></tr>

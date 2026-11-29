@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_lvd_ht.h
-* \version 1.20
+* \version 1.30
 *
 * The header file of the LVD HT driver.
 *
@@ -63,6 +63,13 @@
 * <table class="doxtable">
 *   <tr><th>Version</th><th>Changes</th><th>Reason of Change</th></tr>
 *   <tr>
+*     <td>1.30</td>
+*     <td>Fixed \ref Cy_LVD_HT_DeepSleepCallback enabling LVDs that were disabled
+*         before Deep Sleep entry. The LVD configuration is retained in Deep Sleep,
+*         so the callback performs no action and is kept for backward compatibility.</td>
+*     <td>Bug fix.</td>
+*   </tr>
+*   <tr>
 *     <td>1.20</td>
 *     <td>Documentation update</td>
 *   </tr>
@@ -110,7 +117,7 @@ extern "C" {
 #define CY_LVD_HT_DRV_VERSION_MAJOR       1
 
 /** The driver minor version */
-#define CY_LVD_HT_DRV_VERSION_MINOR       20
+#define CY_LVD_HT_DRV_VERSION_MINOR       30
 
 /** The LVD driver identifier */
 #define CY_LVD_HT_ID                      (CY_PDL_DRV_ID(0x78U))
@@ -261,7 +268,9 @@ __STATIC_INLINE cy_en_lvd_ht_action_config_t Cy_LVD_HT_GetActionConfig(cy_en_lvd
 __STATIC_INLINE bool Cy_LVD_HT_IsDeepSleepEnabled(cy_en_lvd_ht_select_t lvdNum);
 
 /** \addtogroup group_lvd_ht_functions_syspm_callback
-* The driver supports SysPm callback for Deep Sleep transition.
+* The driver provides a SysPm callback for Deep Sleep transition. The LVD
+* configuration is retained in Deep Sleep, so the callback performs no action.
+* Retained for backward compatibility.
 * \{
 */
 cy_en_syspm_status_t Cy_LVD_HT_DeepSleepCallback(cy_stc_syspm_callback_params_t * callbackParams, cy_en_syspm_callback_mode_t mode);

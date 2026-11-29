@@ -484,6 +484,15 @@
   <Source id="hppass_sar_seq_grp-1.0">
     <Destination id="hppass_sar_seq_grp-2.0" valid="true" message="Migration is successful" defaultMapping="true"/>
   </Source>
+  <Source id="hppass_sar_seq_grp-2.0">
+    <Destination id="hppass_sar_seq_grp-3.0" valid="true" message="Migration is successful" defaultMapping="true"/>
+  </Source>
+  <Source id="hppass_sar_seq_grp-1.0">
+    <Destination id="hppass_sar_seq_grp-3.0" valid="true" message="Migration is successful" defaultMapping="true"/>
+  </Source>
+  <Source id="hppass_sar_mux_sampler-1.0">
+    <Destination id="hppass_sar_mux_sampler-2.0" valid="true" message="Migration is successful" defaultMapping="true"/>
+  </Source>
   <Source id="mxs40pwm_ver2-1.0">
     <Destination id="mxs40pwm_ver2-2.0" valid="true" message="Migration is successful" defaultMapping="true">
       <Parameter param="Period0" value="`${(value(&quot;enable_hrpwm&quot;,&quot;false&quot;) eq &quot;true&quot;) ? floor(value(&quot;Period0&quot;,&quot;0&quot;) / 64) : value(&quot;Period0&quot;,&quot;0&quot;)}`" />

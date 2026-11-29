@@ -32,8 +32,14 @@
   <BooleanWounding name="FLEXRAY">
     <Block name="flexray"/>
   </BooleanWounding>
+  <BooleanWounding name="LPDDR4">
+    <Block name="lpddr4"/>
+  </BooleanWounding>
   <BooleanWounding name="I2S_COUNT">
     <Block name="tdm"/>
+  </BooleanWounding>
+  <BooleanWounding name="SOUND">
+    <Block name="sg"/>
   </BooleanWounding>
   <NaWounding name="BLUETOOTH">
     <Block name="bless"/>
@@ -43,6 +49,9 @@
   </NaWounding>
   <RemoveListWounding name="CAN_REMOVED">
     <Block name="can"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="CANFD_CH_REMOVED">
+    <Block name="canfd.chan"/>
   </RemoveListWounding>
   <RemoveListWounding name="DAC12_REMOVED">
     <Block name="pass.ctdac"/>
@@ -88,6 +97,7 @@
   </RemoveListWounding>
   <RemoveListWounding name="JPEG_REMOVED">
     <Block name="jpegdec"/>
+    <Block name="videoss.jpegdec"/>
   </RemoveListWounding>
   <RemoveListWounding name="MIPI_REMOVED">
     <Block name="videoss.mipi"/>
@@ -97,6 +107,9 @@
   </RemoveListWounding>
   <RemoveListWounding name="I2S_REMOVED">
     <Block name="tdm.tdm"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="SG_REMOVED">
+    <Block name="sg.transmitter"/>
   </RemoveListWounding>
   <IndexResourceWounding name="I2S_REMOVED">
     <ResourceIndex index="0">

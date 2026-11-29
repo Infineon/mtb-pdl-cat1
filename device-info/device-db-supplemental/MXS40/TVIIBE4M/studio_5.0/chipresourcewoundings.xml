@@ -1,0 +1,852 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Woundings xmlns="http://cypress.com/xsd/cychipresourcewoundings_v1" xml_version="1">
+  <MemoryWounding name="SRAM_KB" memoryId="SRAM"/>
+  <MemoryWounding name="FLASH_KB" memoryId="FLASH"/>
+  <BooleanWounding name="ECO">
+    <Block name="srss.clock.eco"/>
+  </BooleanWounding>
+  <BooleanWounding name="UDB_COUNT">
+    <Block name="udb"/>
+  </BooleanWounding>
+  <BooleanWounding name="CAN_FD">
+    <Block name="canfd.chan"/>
+  </BooleanWounding>
+  <BooleanWounding name="CAPSENSEADC">
+    <Block name="csd.csd"/>
+  </BooleanWounding>
+  <BooleanWounding name="CAPSENSE">
+    <Block name="csd.capsense"/>
+  </BooleanWounding>
+  <BooleanWounding name="DIRDRIVELCD">
+    <Block name="lcd"/>
+  </BooleanWounding>
+  <BooleanWounding name="CRYPTO">
+    <Block name="cpuss.crypto"/>
+  </BooleanWounding>
+  <BooleanWounding name="SMIF">
+    <Block name="smif"/>
+  </BooleanWounding>
+  <BooleanWounding name="ALTHF">
+    <Block name="srss.clock.althf"/>
+  </BooleanWounding>
+  <BooleanWounding name="FLEXRAY">
+    <Block name="flexray"/>
+  </BooleanWounding>
+  <BooleanWounding name="LPDDR4">
+    <Block name="lpddr4"/>
+  </BooleanWounding>
+  <BooleanWounding name="I2S_COUNT">
+    <Block name="tdm"/>
+  </BooleanWounding>
+  <BooleanWounding name="SOUND">
+    <Block name="sg"/>
+  </BooleanWounding>
+  <NaWounding name="BLUETOOTH">
+    <Block name="bless"/>
+  </NaWounding>
+  <NaWounding name="USB_TYPE">
+    <Block name="usb"/>
+  </NaWounding>
+  <RemoveListWounding name="CAN_REMOVED">
+    <Block name="can"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="DAC12_REMOVED">
+    <Block name="pass.ctdac"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="LPCOMP_REMOVED">
+    <Block name="lpcomp.comp"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="OPAMP_REMOVED">
+    <Block name="pass.ctb.oa"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="SAMPLEHOLD_REMOVED">
+    <Block name="pass.ctb.sample"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="SCB_REMOVED">
+    <Block name="scb"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="SDHC_REMOVED">
+    <Block name="sdhc"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="LIN_REMOVED">
+    <Block name="lin"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="ETH_REMOVED">
+    <Block name="eth"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="CXPI_REMOVED">
+    <Block name="cxpi.ch"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="DMACCHANNELS_REMOVED">
+    <Block name="cpuss.dmac.chan"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="AUDIODAC_REMOVED">
+    <Block name="dac"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="JPEG_REMOVED">
+    <Block name="jpegdec"/>
+    <Block name="videoss.jpegdec"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="MIPI_REMOVED">
+    <Block name="videoss.mipi"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="SMIF_REMOVED">
+    <Block name="smif.core"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="I2S_REMOVED">
+    <Block name="tdm.tdm"/>
+  </RemoveListWounding>
+  <RemoveListWounding name="SG_REMOVED">
+    <Block name="sg.transmitter"/>
+  </RemoveListWounding>
+  <IndexResourceWounding name="I2S_REMOVED">
+    <ResourceIndex index="0">
+      <Block name="audioss[0].i2s[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="1">
+      <Block name="audioss[1].i2s[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="2">
+      <Block name="audioss[2].i2s[0]"/>
+    </ResourceIndex>
+  </IndexResourceWounding>
+  <IndexResourceWounding name="I2S_RX_REMOVED">
+    <ResourceIndex index="0">
+      <Block name="tdm[0].tdm[0].rx_struct[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="1">
+      <Block name="tdm[0].tdm[1].rx_struct[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="2">
+      <Block name="tdm[0].tdm[2].rx_struct[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="3">
+      <Block name="tdm[0].tdm[3].rx_struct[0]"/>
+    </ResourceIndex>
+  </IndexResourceWounding>
+  <IndexResourceWounding name="I2S_TX_REMOVED">
+    <ResourceIndex index="0">
+      <Block name="tdm[0].tdm[0].tx_struct[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="1">
+      <Block name="tdm[0].tdm[1].tx_struct[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="2">
+      <Block name="tdm[0].tdm[2].tx_struct[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="3">
+      <Block name="tdm[0].tdm[3].tx_struct[0]"/>
+    </ResourceIndex>
+  </IndexResourceWounding>
+  <IndexResourceWounding name="PDM_REMOVED">
+    <ResourceIndex index="0">
+      <Block name="audioss[0].pdm[0]"/>
+      <Block name="pdm[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="1">
+      <Block name="audioss[1].pdm[0]"/>
+      <Block name="pdm[1]"/>
+    </ResourceIndex>
+  </IndexResourceWounding>
+  <IndexResourceWounding name="CANFD_CH_REMOVED">
+    <ResourceIndex index="0">
+      <Block name="canfd[0].chan[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="1">
+      <Block name="canfd[0].chan[1]"/>
+    </ResourceIndex>
+    <ResourceIndex index="2">
+      <Block name="canfd[0].chan[2]"/>
+    </ResourceIndex>
+    <ResourceIndex index="3">
+      <Block name="canfd[0].chan[3]"/>
+    </ResourceIndex>
+    <ResourceIndex index="4">
+      <Block name="canfd[1].chan[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="5">
+      <Block name="canfd[1].chan[1]"/>
+    </ResourceIndex>
+    <ResourceIndex index="6">
+      <Block name="canfd[1].chan[2]"/>
+    </ResourceIndex>
+    <ResourceIndex index="7">
+      <Block name="canfd[1].chan[3]"/>
+    </ResourceIndex>
+  </IndexResourceWounding>
+  <IndexResourceWounding name="SAR12_REMOVED">
+    <ResourceIndex index="0">
+      <Block name="pass[0].saradc[0].sar[0]"/>
+      <Block name="pass[0].sarmux[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="1">
+      <Block name="pass[0].saradc[1].sar[0]"/>
+      <Block name="pass[0].sarmux[1]"/>
+    </ResourceIndex>
+    <ResourceIndex index="2">
+      <Block name="pass[0].saradc[2].sar[0]"/>
+      <Block name="pass[0].sarmux[2]"/>
+    </ResourceIndex>
+  </IndexResourceWounding>
+  <IndexResourceWounding name="TIMERCOUNTERPWM_REMOVED">
+    <ResourceIndex index="0">
+      <Block name="tcpwm[0].group[0].cnt[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="1">
+      <Block name="tcpwm[0].group[0].cnt[1]"/>
+    </ResourceIndex>
+    <ResourceIndex index="2">
+      <Block name="tcpwm[0].group[0].cnt[2]"/>
+    </ResourceIndex>
+    <ResourceIndex index="3">
+      <Block name="tcpwm[0].group[0].cnt[3]"/>
+    </ResourceIndex>
+    <ResourceIndex index="4">
+      <Block name="tcpwm[0].group[0].cnt[4]"/>
+    </ResourceIndex>
+    <ResourceIndex index="5">
+      <Block name="tcpwm[0].group[0].cnt[5]"/>
+    </ResourceIndex>
+    <ResourceIndex index="6">
+      <Block name="tcpwm[0].group[0].cnt[6]"/>
+    </ResourceIndex>
+    <ResourceIndex index="7">
+      <Block name="tcpwm[0].group[0].cnt[7]"/>
+    </ResourceIndex>
+    <ResourceIndex index="8">
+      <Block name="tcpwm[0].group[0].cnt[8]"/>
+    </ResourceIndex>
+    <ResourceIndex index="9">
+      <Block name="tcpwm[0].group[0].cnt[9]"/>
+    </ResourceIndex>
+    <ResourceIndex index="10">
+      <Block name="tcpwm[0].group[0].cnt[10]"/>
+    </ResourceIndex>
+    <ResourceIndex index="11">
+      <Block name="tcpwm[0].group[0].cnt[11]"/>
+    </ResourceIndex>
+    <ResourceIndex index="12">
+      <Block name="tcpwm[0].group[0].cnt[12]"/>
+    </ResourceIndex>
+    <ResourceIndex index="13">
+      <Block name="tcpwm[0].group[0].cnt[13]"/>
+    </ResourceIndex>
+    <ResourceIndex index="14">
+      <Block name="tcpwm[0].group[0].cnt[14]"/>
+    </ResourceIndex>
+    <ResourceIndex index="15">
+      <Block name="tcpwm[0].group[0].cnt[15]"/>
+    </ResourceIndex>
+    <ResourceIndex index="16">
+      <Block name="tcpwm[0].group[0].cnt[16]"/>
+    </ResourceIndex>
+    <ResourceIndex index="17">
+      <Block name="tcpwm[0].group[0].cnt[17]"/>
+    </ResourceIndex>
+    <ResourceIndex index="18">
+      <Block name="tcpwm[0].group[0].cnt[18]"/>
+    </ResourceIndex>
+    <ResourceIndex index="19">
+      <Block name="tcpwm[0].group[0].cnt[19]"/>
+    </ResourceIndex>
+    <ResourceIndex index="20">
+      <Block name="tcpwm[0].group[0].cnt[20]"/>
+    </ResourceIndex>
+    <ResourceIndex index="21">
+      <Block name="tcpwm[0].group[0].cnt[21]"/>
+    </ResourceIndex>
+    <ResourceIndex index="22">
+      <Block name="tcpwm[0].group[0].cnt[22]"/>
+    </ResourceIndex>
+    <ResourceIndex index="23">
+      <Block name="tcpwm[0].group[0].cnt[23]"/>
+    </ResourceIndex>
+    <ResourceIndex index="24">
+      <Block name="tcpwm[0].group[0].cnt[24]"/>
+    </ResourceIndex>
+    <ResourceIndex index="25">
+      <Block name="tcpwm[0].group[0].cnt[25]"/>
+    </ResourceIndex>
+    <ResourceIndex index="26">
+      <Block name="tcpwm[0].group[0].cnt[26]"/>
+    </ResourceIndex>
+    <ResourceIndex index="27">
+      <Block name="tcpwm[0].group[0].cnt[27]"/>
+    </ResourceIndex>
+    <ResourceIndex index="28">
+      <Block name="tcpwm[0].group[0].cnt[28]"/>
+    </ResourceIndex>
+    <ResourceIndex index="29">
+      <Block name="tcpwm[0].group[0].cnt[29]"/>
+    </ResourceIndex>
+    <ResourceIndex index="30">
+      <Block name="tcpwm[0].group[0].cnt[30]"/>
+    </ResourceIndex>
+    <ResourceIndex index="31">
+      <Block name="tcpwm[0].group[0].cnt[31]"/>
+    </ResourceIndex>
+    <ResourceIndex index="32">
+      <Block name="tcpwm[0].group[0].cnt[32]"/>
+    </ResourceIndex>
+    <ResourceIndex index="33">
+      <Block name="tcpwm[0].group[0].cnt[33]"/>
+    </ResourceIndex>
+    <ResourceIndex index="34">
+      <Block name="tcpwm[0].group[0].cnt[34]"/>
+    </ResourceIndex>
+    <ResourceIndex index="35">
+      <Block name="tcpwm[0].group[0].cnt[35]"/>
+    </ResourceIndex>
+    <ResourceIndex index="36">
+      <Block name="tcpwm[0].group[0].cnt[36]"/>
+    </ResourceIndex>
+    <ResourceIndex index="37">
+      <Block name="tcpwm[0].group[0].cnt[37]"/>
+    </ResourceIndex>
+    <ResourceIndex index="38">
+      <Block name="tcpwm[0].group[0].cnt[38]"/>
+    </ResourceIndex>
+    <ResourceIndex index="39">
+      <Block name="tcpwm[0].group[0].cnt[39]"/>
+    </ResourceIndex>
+    <ResourceIndex index="40">
+      <Block name="tcpwm[0].group[0].cnt[40]"/>
+    </ResourceIndex>
+    <ResourceIndex index="41">
+      <Block name="tcpwm[0].group[0].cnt[41]"/>
+    </ResourceIndex>
+    <ResourceIndex index="42">
+      <Block name="tcpwm[0].group[0].cnt[42]"/>
+    </ResourceIndex>
+    <ResourceIndex index="43">
+      <Block name="tcpwm[0].group[0].cnt[43]"/>
+    </ResourceIndex>
+    <ResourceIndex index="44">
+      <Block name="tcpwm[0].group[0].cnt[44]"/>
+    </ResourceIndex>
+    <ResourceIndex index="45">
+      <Block name="tcpwm[0].group[0].cnt[45]"/>
+    </ResourceIndex>
+    <ResourceIndex index="46">
+      <Block name="tcpwm[0].group[0].cnt[46]"/>
+    </ResourceIndex>
+    <ResourceIndex index="47">
+      <Block name="tcpwm[0].group[0].cnt[47]"/>
+    </ResourceIndex>
+    <ResourceIndex index="48">
+      <Block name="tcpwm[0].group[0].cnt[48]"/>
+    </ResourceIndex>
+    <ResourceIndex index="49">
+      <Block name="tcpwm[0].group[0].cnt[49]"/>
+    </ResourceIndex>
+    <ResourceIndex index="50">
+      <Block name="tcpwm[0].group[0].cnt[50]"/>
+    </ResourceIndex>
+    <ResourceIndex index="51">
+      <Block name="tcpwm[0].group[0].cnt[51]"/>
+    </ResourceIndex>
+    <ResourceIndex index="52">
+      <Block name="tcpwm[0].group[0].cnt[52]"/>
+    </ResourceIndex>
+    <ResourceIndex index="53">
+      <Block name="tcpwm[0].group[0].cnt[53]"/>
+    </ResourceIndex>
+    <ResourceIndex index="54">
+      <Block name="tcpwm[0].group[0].cnt[54]"/>
+    </ResourceIndex>
+    <ResourceIndex index="55">
+      <Block name="tcpwm[0].group[0].cnt[55]"/>
+    </ResourceIndex>
+    <ResourceIndex index="56">
+      <Block name="tcpwm[0].group[0].cnt[56]"/>
+    </ResourceIndex>
+    <ResourceIndex index="57">
+      <Block name="tcpwm[0].group[0].cnt[57]"/>
+    </ResourceIndex>
+    <ResourceIndex index="58">
+      <Block name="tcpwm[0].group[0].cnt[58]"/>
+    </ResourceIndex>
+    <ResourceIndex index="59">
+      <Block name="tcpwm[0].group[0].cnt[59]"/>
+    </ResourceIndex>
+    <ResourceIndex index="60">
+      <Block name="tcpwm[0].group[0].cnt[60]"/>
+    </ResourceIndex>
+    <ResourceIndex index="61">
+      <Block name="tcpwm[0].group[0].cnt[61]"/>
+    </ResourceIndex>
+    <ResourceIndex index="62">
+      <Block name="tcpwm[0].group[0].cnt[62]"/>
+    </ResourceIndex>
+    <ResourceIndex index="63">
+      <Block name="tcpwm[0].group[1].cnt[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="64">
+      <Block name="tcpwm[0].group[1].cnt[1]"/>
+    </ResourceIndex>
+    <ResourceIndex index="65">
+      <Block name="tcpwm[0].group[1].cnt[2]"/>
+    </ResourceIndex>
+    <ResourceIndex index="66">
+      <Block name="tcpwm[0].group[1].cnt[3]"/>
+    </ResourceIndex>
+    <ResourceIndex index="67">
+      <Block name="tcpwm[0].group[1].cnt[4]"/>
+    </ResourceIndex>
+    <ResourceIndex index="68">
+      <Block name="tcpwm[0].group[1].cnt[5]"/>
+    </ResourceIndex>
+    <ResourceIndex index="69">
+      <Block name="tcpwm[0].group[1].cnt[6]"/>
+    </ResourceIndex>
+    <ResourceIndex index="70">
+      <Block name="tcpwm[0].group[1].cnt[7]"/>
+    </ResourceIndex>
+    <ResourceIndex index="71">
+      <Block name="tcpwm[0].group[1].cnt[8]"/>
+    </ResourceIndex>
+    <ResourceIndex index="72">
+      <Block name="tcpwm[0].group[1].cnt[9]"/>
+    </ResourceIndex>
+    <ResourceIndex index="73">
+      <Block name="tcpwm[0].group[1].cnt[10]"/>
+    </ResourceIndex>
+    <ResourceIndex index="74">
+      <Block name="tcpwm[0].group[1].cnt[11]"/>
+    </ResourceIndex>
+    <ResourceIndex index="75">
+      <Block name="tcpwm[0].group[2].cnt[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="76">
+      <Block name="tcpwm[0].group[2].cnt[1]"/>
+    </ResourceIndex>
+    <ResourceIndex index="77">
+      <Block name="tcpwm[0].group[2].cnt[2]"/>
+    </ResourceIndex>
+    <ResourceIndex index="78">
+      <Block name="tcpwm[0].group[2].cnt[3]"/>
+    </ResourceIndex>
+    <ResourceIndex index="79">
+      <Block name="tcpwm[0].group[2].cnt[4]"/>
+    </ResourceIndex>
+    <ResourceIndex index="80">
+      <Block name="tcpwm[0].group[2].cnt[5]"/>
+    </ResourceIndex>
+    <ResourceIndex index="81">
+      <Block name="tcpwm[0].group[2].cnt[6]"/>
+    </ResourceIndex>
+    <ResourceIndex index="82">
+      <Block name="tcpwm[0].group[2].cnt[7]"/>
+    </ResourceIndex>
+  </IndexResourceWounding>
+  <IndexResourceWounding name="DMACHANNELS_REMOVED">
+    <ResourceIndex index="0">
+      <Block name="cpuss[0].dw0[0].chan[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="1">
+      <Block name="cpuss[0].dw0[0].chan[1]"/>
+    </ResourceIndex>
+    <ResourceIndex index="2">
+      <Block name="cpuss[0].dw0[0].chan[2]"/>
+    </ResourceIndex>
+    <ResourceIndex index="3">
+      <Block name="cpuss[0].dw0[0].chan[3]"/>
+    </ResourceIndex>
+    <ResourceIndex index="4">
+      <Block name="cpuss[0].dw0[0].chan[4]"/>
+    </ResourceIndex>
+    <ResourceIndex index="5">
+      <Block name="cpuss[0].dw0[0].chan[5]"/>
+    </ResourceIndex>
+    <ResourceIndex index="6">
+      <Block name="cpuss[0].dw0[0].chan[6]"/>
+    </ResourceIndex>
+    <ResourceIndex index="7">
+      <Block name="cpuss[0].dw0[0].chan[7]"/>
+    </ResourceIndex>
+    <ResourceIndex index="8">
+      <Block name="cpuss[0].dw0[0].chan[8]"/>
+    </ResourceIndex>
+    <ResourceIndex index="9">
+      <Block name="cpuss[0].dw0[0].chan[9]"/>
+    </ResourceIndex>
+    <ResourceIndex index="10">
+      <Block name="cpuss[0].dw0[0].chan[10]"/>
+    </ResourceIndex>
+    <ResourceIndex index="11">
+      <Block name="cpuss[0].dw0[0].chan[11]"/>
+    </ResourceIndex>
+    <ResourceIndex index="12">
+      <Block name="cpuss[0].dw0[0].chan[12]"/>
+    </ResourceIndex>
+    <ResourceIndex index="13">
+      <Block name="cpuss[0].dw0[0].chan[13]"/>
+    </ResourceIndex>
+    <ResourceIndex index="14">
+      <Block name="cpuss[0].dw0[0].chan[14]"/>
+    </ResourceIndex>
+    <ResourceIndex index="15">
+      <Block name="cpuss[0].dw0[0].chan[15]"/>
+    </ResourceIndex>
+    <ResourceIndex index="16">
+      <Block name="cpuss[0].dw0[0].chan[16]"/>
+    </ResourceIndex>
+    <ResourceIndex index="17">
+      <Block name="cpuss[0].dw0[0].chan[17]"/>
+    </ResourceIndex>
+    <ResourceIndex index="18">
+      <Block name="cpuss[0].dw0[0].chan[18]"/>
+    </ResourceIndex>
+    <ResourceIndex index="19">
+      <Block name="cpuss[0].dw0[0].chan[19]"/>
+    </ResourceIndex>
+    <ResourceIndex index="20">
+      <Block name="cpuss[0].dw0[0].chan[20]"/>
+    </ResourceIndex>
+    <ResourceIndex index="21">
+      <Block name="cpuss[0].dw0[0].chan[21]"/>
+    </ResourceIndex>
+    <ResourceIndex index="22">
+      <Block name="cpuss[0].dw0[0].chan[22]"/>
+    </ResourceIndex>
+    <ResourceIndex index="23">
+      <Block name="cpuss[0].dw0[0].chan[23]"/>
+    </ResourceIndex>
+    <ResourceIndex index="24">
+      <Block name="cpuss[0].dw0[0].chan[24]"/>
+    </ResourceIndex>
+    <ResourceIndex index="25">
+      <Block name="cpuss[0].dw0[0].chan[25]"/>
+    </ResourceIndex>
+    <ResourceIndex index="26">
+      <Block name="cpuss[0].dw0[0].chan[26]"/>
+    </ResourceIndex>
+    <ResourceIndex index="27">
+      <Block name="cpuss[0].dw0[0].chan[27]"/>
+    </ResourceIndex>
+    <ResourceIndex index="28">
+      <Block name="cpuss[0].dw0[0].chan[28]"/>
+    </ResourceIndex>
+    <ResourceIndex index="29">
+      <Block name="cpuss[0].dw0[0].chan[29]"/>
+    </ResourceIndex>
+    <ResourceIndex index="30">
+      <Block name="cpuss[0].dw0[0].chan[30]"/>
+    </ResourceIndex>
+    <ResourceIndex index="31">
+      <Block name="cpuss[0].dw0[0].chan[31]"/>
+    </ResourceIndex>
+    <ResourceIndex index="32">
+      <Block name="cpuss[0].dw0[0].chan[32]"/>
+    </ResourceIndex>
+    <ResourceIndex index="33">
+      <Block name="cpuss[0].dw0[0].chan[33]"/>
+    </ResourceIndex>
+    <ResourceIndex index="34">
+      <Block name="cpuss[0].dw0[0].chan[34]"/>
+    </ResourceIndex>
+    <ResourceIndex index="35">
+      <Block name="cpuss[0].dw0[0].chan[35]"/>
+    </ResourceIndex>
+    <ResourceIndex index="36">
+      <Block name="cpuss[0].dw0[0].chan[36]"/>
+    </ResourceIndex>
+    <ResourceIndex index="37">
+      <Block name="cpuss[0].dw0[0].chan[37]"/>
+    </ResourceIndex>
+    <ResourceIndex index="38">
+      <Block name="cpuss[0].dw0[0].chan[38]"/>
+    </ResourceIndex>
+    <ResourceIndex index="39">
+      <Block name="cpuss[0].dw0[0].chan[39]"/>
+    </ResourceIndex>
+    <ResourceIndex index="40">
+      <Block name="cpuss[0].dw0[0].chan[40]"/>
+    </ResourceIndex>
+    <ResourceIndex index="41">
+      <Block name="cpuss[0].dw0[0].chan[41]"/>
+    </ResourceIndex>
+    <ResourceIndex index="42">
+      <Block name="cpuss[0].dw0[0].chan[42]"/>
+    </ResourceIndex>
+    <ResourceIndex index="43">
+      <Block name="cpuss[0].dw0[0].chan[43]"/>
+    </ResourceIndex>
+    <ResourceIndex index="44">
+      <Block name="cpuss[0].dw0[0].chan[44]"/>
+    </ResourceIndex>
+    <ResourceIndex index="45">
+      <Block name="cpuss[0].dw0[0].chan[45]"/>
+    </ResourceIndex>
+    <ResourceIndex index="46">
+      <Block name="cpuss[0].dw0[0].chan[46]"/>
+    </ResourceIndex>
+    <ResourceIndex index="47">
+      <Block name="cpuss[0].dw0[0].chan[47]"/>
+    </ResourceIndex>
+    <ResourceIndex index="48">
+      <Block name="cpuss[0].dw0[0].chan[48]"/>
+    </ResourceIndex>
+    <ResourceIndex index="49">
+      <Block name="cpuss[0].dw0[0].chan[49]"/>
+    </ResourceIndex>
+    <ResourceIndex index="50">
+      <Block name="cpuss[0].dw0[0].chan[50]"/>
+    </ResourceIndex>
+    <ResourceIndex index="51">
+      <Block name="cpuss[0].dw0[0].chan[51]"/>
+    </ResourceIndex>
+    <ResourceIndex index="52">
+      <Block name="cpuss[0].dw0[0].chan[52]"/>
+    </ResourceIndex>
+    <ResourceIndex index="53">
+      <Block name="cpuss[0].dw0[0].chan[53]"/>
+    </ResourceIndex>
+    <ResourceIndex index="54">
+      <Block name="cpuss[0].dw0[0].chan[54]"/>
+    </ResourceIndex>
+    <ResourceIndex index="55">
+      <Block name="cpuss[0].dw0[0].chan[55]"/>
+    </ResourceIndex>
+    <ResourceIndex index="56">
+      <Block name="cpuss[0].dw0[0].chan[56]"/>
+    </ResourceIndex>
+    <ResourceIndex index="57">
+      <Block name="cpuss[0].dw0[0].chan[57]"/>
+    </ResourceIndex>
+    <ResourceIndex index="58">
+      <Block name="cpuss[0].dw0[0].chan[58]"/>
+    </ResourceIndex>
+    <ResourceIndex index="59">
+      <Block name="cpuss[0].dw0[0].chan[59]"/>
+    </ResourceIndex>
+    <ResourceIndex index="60">
+      <Block name="cpuss[0].dw0[0].chan[60]"/>
+    </ResourceIndex>
+    <ResourceIndex index="61">
+      <Block name="cpuss[0].dw0[0].chan[61]"/>
+    </ResourceIndex>
+    <ResourceIndex index="62">
+      <Block name="cpuss[0].dw0[0].chan[62]"/>
+    </ResourceIndex>
+    <ResourceIndex index="63">
+      <Block name="cpuss[0].dw0[0].chan[63]"/>
+    </ResourceIndex>
+    <ResourceIndex index="64">
+      <Block name="cpuss[0].dw0[0].chan[64]"/>
+    </ResourceIndex>
+    <ResourceIndex index="65">
+      <Block name="cpuss[0].dw0[0].chan[65]"/>
+    </ResourceIndex>
+    <ResourceIndex index="66">
+      <Block name="cpuss[0].dw0[0].chan[66]"/>
+    </ResourceIndex>
+    <ResourceIndex index="67">
+      <Block name="cpuss[0].dw0[0].chan[67]"/>
+    </ResourceIndex>
+    <ResourceIndex index="68">
+      <Block name="cpuss[0].dw0[0].chan[68]"/>
+    </ResourceIndex>
+    <ResourceIndex index="69">
+      <Block name="cpuss[0].dw0[0].chan[69]"/>
+    </ResourceIndex>
+    <ResourceIndex index="70">
+      <Block name="cpuss[0].dw0[0].chan[70]"/>
+    </ResourceIndex>
+    <ResourceIndex index="71">
+      <Block name="cpuss[0].dw0[0].chan[71]"/>
+    </ResourceIndex>
+    <ResourceIndex index="72">
+      <Block name="cpuss[0].dw0[0].chan[72]"/>
+    </ResourceIndex>
+    <ResourceIndex index="73">
+      <Block name="cpuss[0].dw0[0].chan[73]"/>
+    </ResourceIndex>
+    <ResourceIndex index="74">
+      <Block name="cpuss[0].dw0[0].chan[74]"/>
+    </ResourceIndex>
+    <ResourceIndex index="75">
+      <Block name="cpuss[0].dw0[0].chan[75]"/>
+    </ResourceIndex>
+    <ResourceIndex index="76">
+      <Block name="cpuss[0].dw0[0].chan[76]"/>
+    </ResourceIndex>
+    <ResourceIndex index="77">
+      <Block name="cpuss[0].dw0[0].chan[77]"/>
+    </ResourceIndex>
+    <ResourceIndex index="78">
+      <Block name="cpuss[0].dw0[0].chan[78]"/>
+    </ResourceIndex>
+    <ResourceIndex index="79">
+      <Block name="cpuss[0].dw0[0].chan[79]"/>
+    </ResourceIndex>
+    <ResourceIndex index="80">
+      <Block name="cpuss[0].dw0[0].chan[80]"/>
+    </ResourceIndex>
+    <ResourceIndex index="81">
+      <Block name="cpuss[0].dw0[0].chan[81]"/>
+    </ResourceIndex>
+    <ResourceIndex index="82">
+      <Block name="cpuss[0].dw0[0].chan[82]"/>
+    </ResourceIndex>
+    <ResourceIndex index="83">
+      <Block name="cpuss[0].dw0[0].chan[83]"/>
+    </ResourceIndex>
+    <ResourceIndex index="84">
+      <Block name="cpuss[0].dw0[0].chan[84]"/>
+    </ResourceIndex>
+    <ResourceIndex index="85">
+      <Block name="cpuss[0].dw0[0].chan[85]"/>
+    </ResourceIndex>
+    <ResourceIndex index="86">
+      <Block name="cpuss[0].dw0[0].chan[86]"/>
+    </ResourceIndex>
+    <ResourceIndex index="87">
+      <Block name="cpuss[0].dw0[0].chan[87]"/>
+    </ResourceIndex>
+    <ResourceIndex index="88">
+      <Block name="cpuss[0].dw0[0].chan[88]"/>
+    </ResourceIndex>
+    <ResourceIndex index="89">
+      <Block name="cpuss[0].dw0[0].chan[89]"/>
+    </ResourceIndex>
+    <ResourceIndex index="90">
+      <Block name="cpuss[0].dw0[0].chan[90]"/>
+    </ResourceIndex>
+    <ResourceIndex index="91">
+      <Block name="cpuss[0].dw0[0].chan[91]"/>
+    </ResourceIndex>
+    <ResourceIndex index="92">
+      <Block name="cpuss[0].dw1[0].chan[0]"/>
+    </ResourceIndex>
+    <ResourceIndex index="93">
+      <Block name="cpuss[0].dw1[0].chan[1]"/>
+    </ResourceIndex>
+    <ResourceIndex index="94">
+      <Block name="cpuss[0].dw1[0].chan[2]"/>
+    </ResourceIndex>
+    <ResourceIndex index="95">
+      <Block name="cpuss[0].dw1[0].chan[3]"/>
+    </ResourceIndex>
+    <ResourceIndex index="96">
+      <Block name="cpuss[0].dw1[0].chan[4]"/>
+    </ResourceIndex>
+    <ResourceIndex index="97">
+      <Block name="cpuss[0].dw1[0].chan[5]"/>
+    </ResourceIndex>
+    <ResourceIndex index="98">
+      <Block name="cpuss[0].dw1[0].chan[6]"/>
+    </ResourceIndex>
+    <ResourceIndex index="99">
+      <Block name="cpuss[0].dw1[0].chan[7]"/>
+    </ResourceIndex>
+    <ResourceIndex index="100">
+      <Block name="cpuss[0].dw1[0].chan[8]"/>
+    </ResourceIndex>
+    <ResourceIndex index="101">
+      <Block name="cpuss[0].dw1[0].chan[9]"/>
+    </ResourceIndex>
+    <ResourceIndex index="102">
+      <Block name="cpuss[0].dw1[0].chan[10]"/>
+    </ResourceIndex>
+    <ResourceIndex index="103">
+      <Block name="cpuss[0].dw1[0].chan[11]"/>
+    </ResourceIndex>
+    <ResourceIndex index="104">
+      <Block name="cpuss[0].dw1[0].chan[12]"/>
+    </ResourceIndex>
+    <ResourceIndex index="105">
+      <Block name="cpuss[0].dw1[0].chan[13]"/>
+    </ResourceIndex>
+    <ResourceIndex index="106">
+      <Block name="cpuss[0].dw1[0].chan[14]"/>
+    </ResourceIndex>
+    <ResourceIndex index="107">
+      <Block name="cpuss[0].dw1[0].chan[15]"/>
+    </ResourceIndex>
+    <ResourceIndex index="108">
+      <Block name="cpuss[0].dw1[0].chan[16]"/>
+    </ResourceIndex>
+    <ResourceIndex index="109">
+      <Block name="cpuss[0].dw1[0].chan[17]"/>
+    </ResourceIndex>
+    <ResourceIndex index="110">
+      <Block name="cpuss[0].dw1[0].chan[18]"/>
+    </ResourceIndex>
+    <ResourceIndex index="111">
+      <Block name="cpuss[0].dw1[0].chan[19]"/>
+    </ResourceIndex>
+    <ResourceIndex index="112">
+      <Block name="cpuss[0].dw1[0].chan[20]"/>
+    </ResourceIndex>
+    <ResourceIndex index="113">
+      <Block name="cpuss[0].dw1[0].chan[21]"/>
+    </ResourceIndex>
+    <ResourceIndex index="114">
+      <Block name="cpuss[0].dw1[0].chan[22]"/>
+    </ResourceIndex>
+    <ResourceIndex index="115">
+      <Block name="cpuss[0].dw1[0].chan[23]"/>
+    </ResourceIndex>
+    <ResourceIndex index="116">
+      <Block name="cpuss[0].dw1[0].chan[24]"/>
+    </ResourceIndex>
+    <ResourceIndex index="117">
+      <Block name="cpuss[0].dw1[0].chan[25]"/>
+    </ResourceIndex>
+    <ResourceIndex index="118">
+      <Block name="cpuss[0].dw1[0].chan[26]"/>
+    </ResourceIndex>
+    <ResourceIndex index="119">
+      <Block name="cpuss[0].dw1[0].chan[27]"/>
+    </ResourceIndex>
+    <ResourceIndex index="120">
+      <Block name="cpuss[0].dw1[0].chan[28]"/>
+    </ResourceIndex>
+    <ResourceIndex index="121">
+      <Block name="cpuss[0].dw1[0].chan[29]"/>
+    </ResourceIndex>
+    <ResourceIndex index="122">
+      <Block name="cpuss[0].dw1[0].chan[30]"/>
+    </ResourceIndex>
+    <ResourceIndex index="123">
+      <Block name="cpuss[0].dw1[0].chan[31]"/>
+    </ResourceIndex>
+    <ResourceIndex index="124">
+      <Block name="cpuss[0].dw1[0].chan[32]"/>
+    </ResourceIndex>
+    <ResourceIndex index="125">
+      <Block name="cpuss[0].dw1[0].chan[33]"/>
+    </ResourceIndex>
+    <ResourceIndex index="126">
+      <Block name="cpuss[0].dw1[0].chan[34]"/>
+    </ResourceIndex>
+    <ResourceIndex index="127">
+      <Block name="cpuss[0].dw1[0].chan[35]"/>
+    </ResourceIndex>
+    <ResourceIndex index="128">
+      <Block name="cpuss[0].dw1[0].chan[36]"/>
+    </ResourceIndex>
+    <ResourceIndex index="129">
+      <Block name="cpuss[0].dw1[0].chan[37]"/>
+    </ResourceIndex>
+    <ResourceIndex index="130">
+      <Block name="cpuss[0].dw1[0].chan[38]"/>
+    </ResourceIndex>
+    <ResourceIndex index="131">
+      <Block name="cpuss[0].dw1[0].chan[39]"/>
+    </ResourceIndex>
+    <ResourceIndex index="132">
+      <Block name="cpuss[0].dw1[0].chan[40]"/>
+    </ResourceIndex>
+    <ResourceIndex index="133">
+      <Block name="cpuss[0].dw1[0].chan[41]"/>
+    </ResourceIndex>
+    <ResourceIndex index="134">
+      <Block name="cpuss[0].dw1[0].chan[42]"/>
+    </ResourceIndex>
+    <ResourceIndex index="135">
+      <Block name="cpuss[0].dw1[0].chan[43]"/>
+    </ResourceIndex>
+  </IndexResourceWounding>
+</Woundings>

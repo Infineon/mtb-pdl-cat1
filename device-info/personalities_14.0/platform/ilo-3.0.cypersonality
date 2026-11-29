@@ -43,18 +43,17 @@
 
     <ParamRange id="iloInst" name="clockInst" group="Internal" default="`${getInstNumber(&quot;ilo&quot;)}`" min="0" max="1" resolution="1" visible="false" editable="false" desc="" /> 
     <ParamRange id="frequency" name="Frequency (kHz)" group="General" default="32768" min="32768" max="32768" resolution="1" visible="false" editable="false" desc="" />
-    <!-- Use HT_VARIANT to determine the accuracy of ILO --> 
-    <!-- Reference: 001-98134-RevX-Book2-PartIV-SRSS, Table 5-1 -->
-    <ParamChoice id="accuracy" name="Accuracy" group="General" 
-      default="`${(lookupExpression(&quot;HT_VARIANT&quot;, false) ? 7 : 10)}`"
-      visible="false" editable="false" desc="">
-      <Entry name="7%" value="7" visible="true" /> <!-- Accuracy of ILO on MXS40E, trimmed w/o calibration -->
-      <Entry name="10%" value="10" visible="true" /> <!-- Accuracy of all other devices - including the MXS40S - trimmed w/o calibration -->
-    </ParamChoice>
+    <!-- Die specific accuracy (percent) from the device-db clock_data.cydata (key="ILO"). If the die has no such data, fall back to HT_VARIANT: -->
+    <!-- 7% on MXS40E, 10% on all other devices - including the MXS40S - trimmed w/o calibration. Reference: 001-98134-RevX-Book2-PartIV-SRSS, Table 5-1 -->
+    <ParamRange id="accuracy" name="Accuracy" group="General"
+      default='`${getOrDefault(getCustomData("/Clock[@key=\"ILO\"]/@accuracyPct"), (lookupExpression("HT_VARIANT", false) ? 7 : 10))}`'
+      min="0" max="100" resolution="0.01" visible="false" editable="false" desc="" />
     <ParamBool id="hibernate" name="Run In Hibernate Mode" group="General" default="true" visible="`${ !iloInst ? true : false }`" editable="true" desc="Enables the ILO working in Hibernate low power mode" />
     <!-- Field descriptions -->
     <ParamString id="frequencyInfo" name="Frequency" group="General" default="`${frequency / 1000.0 . &quot; kHz&quot;}`" visible="true" editable="false" desc="The nominal output frequency" />
-    <ParamString id="accuracyInfo"  name="Accuracy"  group="General" default="&#177;`${accuracy . &quot;%&quot;}`" visible="true" editable="false" desc="The expected accuracy of the output frequency" />
+    <!-- Accuracy in hundredths of a percent. Format to print it without extra zeros after point -->
+    <ParamRange id="accuracyX100" name="Accuracy x100" group="Internal" default="`${floor(accuracy * 100 + 0.5)}`" min="0" max="10000" resolution="1" visible="false" editable="false" desc="" />
+    <ParamString id="accuracyInfo"  name="Accuracy"  group="General" default="&#177;`${(accuracyX100 / 100) . ((0 == (accuracyX100 % 100)) ? &quot;&quot; : ((0 == (accuracyX100 % 10)) ? (&quot;.&quot; . ((accuracyX100 % 100) / 10)) : (((accuracyX100 % 100) &lt; 10) ? (&quot;.0&quot; . (accuracyX100 % 100)) : (&quot;.&quot; . (accuracyX100 % 100))))) . &quot;%&quot;}`" visible="true" editable="false" desc="The expected accuracy of the output frequency" />
   </Parameters>
   <ConfigFirmware>
     <ConfigInclude value="cy_sysclk.h" include="true" />

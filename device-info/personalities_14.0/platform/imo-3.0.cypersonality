@@ -46,12 +46,12 @@
         <Entry name="USB" value="0.25" visible="`${isBlockUsed(&quot;usb[0]&quot;)}`" />
         <Entry name="None_2pct" value="2" visible="false"/>
     </ParamChoice>
-      <ParamChoice id="accuracy" name="Accuracy" group="Internal" default="`${(&quot;mxs40srss_ver3&quot; eq getIpBlockName()) ? 4 : ((&quot;mxs40ssrss&quot; eq getIpBlockName()) ? 2 : trim)}`" visible="false" editable="false" desc="The expected accuracy of the output frequency">
-      <Entry name="1%" value="1" visible="true" />
-      <Entry name="2%" value="2" visible="true" />
-      <Entry name="0.25%" value="0.25" visible="true" />
-      <Entry name="4%" value="4" visible="true" />
-    </ParamChoice>
+    <!-- Die specific accuracy (percent) from the device-db clock_data.cydata (key="IMO"); 0 when the die has no such data. -->
+    <ParamRange id="dieAccuracy" name="Die Accuracy" group="Internal" default='`${getOrDefault(getCustomData("/Clock[@key=\"IMO\"]/@accuracyPct"), 0)}`' min="0" max="100" resolution="0.01" visible="false" editable="false" desc="" />
+    <!-- Built-in accuracy used when the die has no custom data. -->
+    <ParamRange id="fallbackAccuracy" name="Fallback Accuracy" group="Internal" default="`${(&quot;mxs40srss_ver3&quot; eq getIpBlockName()) ? 4 : ((&quot;mxs40ssrss&quot; eq getIpBlockName()) ? 2 : trim)}`" min="0" max="100" resolution="0.01" visible="false" editable="false" desc="" />
+    <!-- USB SOF trimming (0.25%) takes precedence over the die data, as it does over the built-in value. -->
+    <ParamRange id="accuracy" name="Accuracy" group="Internal" default="`${((dieAccuracy &gt; 0) &amp;&amp; (fallbackAccuracy ne 0.25)) ? dieAccuracy : fallbackAccuracy}`" min="0" max="100" resolution="0.01" visible="false" editable="false" desc="The expected accuracy of the output frequency" />
     <!--ParamString id="frequencyInfo" name="Frequency" group="General" default="`${frequency / 1000000 . &quot; MHz&quot;}`" visible="true" editable="false" desc="The nominal output frequency" />
     <ParamString id="accuracyInfo" name="Accuracy" group="General" default="&#177;`${accuracy . &quot;%&quot;}`" visible="true" editable="false" desc="The expected accuracy of the output frequency" /-->
     

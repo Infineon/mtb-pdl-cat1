@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_device.c
-* \version 2.30
+* \version 2.40
 *
 * This file provides the definitions for core and peripheral block HW base
 * addresses, versions, and parameters.
@@ -1374,12 +1374,15 @@ const cy_stc_device_t cy_deviceIpBlockCfgXMC5100 =
     /* ipcLockStatusOffset       */ offsetof(IPC_STRUCT_V2_Type, LOCK_STATUS),
 };
 
+
 /******************************************************************************
 * Function Name: Cy_PDL_Init
 ****************************************************************************//**
 *
 * \brief Initializes the platform and peripheral block configuration for the
 * given target device.
+*
+* On PSOC 6 devices, also applies the Deep Sleep errata fix.
 *
 * \param device
 * Pointer to the platform and peripheral block configuration
@@ -1391,6 +1394,16 @@ const cy_stc_device_t cy_deviceIpBlockCfgXMC5100 =
 void Cy_PDL_Init(const cy_stc_device_t * device)
 {
     cy_device = device;
+
+#if defined(CY_DEVICE_PSOC6) && !((__CORTEX_M == 4U) && defined(CY_DEVICE_SECURE))
+   /* PSOC 6 errata fix for Deep Sleep wakeup issue, SCSWINT-2264.
+    * Supplies VCCRET and VNWELL from the Deep Sleep regulator.
+    * On PSOC 64, the Cortex-M4 has no write access to SRSS,
+    * secure Cortex-M0+ applies it.
+    */
+    SRSS_PWR_CTL |= (SRSS_PWR_CTL_RET_REG_DIS_Msk | SRSS_PWR_CTL_NWELL_REG_DIS_Msk);
+
+#endif /* defined(CY_DEVICE_PSOC6) && !((__CORTEX_M == 4U) && defined(CY_DEVICE_SECURE)) */
 }
 
 

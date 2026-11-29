@@ -50,7 +50,10 @@
       <Entry name="2-bit Parallel Trace" value="2" visible="`${traceClockExists}`" />
       <Entry name="4-bit Parallel Trace" value="4" visible="`${traceClockExists}`" />
     </ParamChoice>
-    <ParamBool id="traceModeSerial" name="Trace Mode - Serial" group="General" default="false" visible="`${!hasMatch(getIpBlockName(), &quot;mxdebug600&quot;) &amp;&amp; dbgMode ne JTAG}`" editable="`${!hasMatch(getIpBlockName(), &quot;mxdebug600&quot;)}`" desc="Enables Serial Trace Mode." />
+    <!-- SWO is not available on m7cpuss devices (XMC7xxx, TRAVEO T2G Body High and Cluster): CM7 TPIU_DEVID reports SWOMAN = SWOUARTNRZ = 0.
+         The option stays visible while enabled so existing designs remain valid and can be cleaned up. -->
+    <ParamBool id="serialTraceUnsupported" name="serialTraceUnsupported" group="Internal" default="`${hasMatch(getIpBlockName(), &quot;m7cpuss.*&quot;)}`" visible="false" editable="false" desc="" />
+    <ParamBool id="traceModeSerial" name="Trace Mode - Serial" group="General" default="false" visible="`${!hasMatch(getIpBlockName(), &quot;mxdebug600&quot;) &amp;&amp; (!serialTraceUnsupported || traceModeSerial) &amp;&amp; dbgMode ne JTAG}`" editable="`${!hasMatch(getIpBlockName(), &quot;mxdebug600&quot;) &amp;&amp; (!serialTraceUnsupported || traceModeSerial)}`" desc="Enables Serial Trace Mode." />
     <ParamString id="dbgGroup" name="dbgGroup" group="Internal" default="`${dbgMode eq SWD ? &quot;SWD&quot; : &quot;JTAG&quot;}` Pins" visible="false" editable="false" desc="" />
     <ParamSignal port="clock_trace_in[0]" name="Clock" group="Trace Clock" visible="`${hasVisibleOption(&quot;clock_trace_in[0]&quot;) &amp;&amp; (((dbgMode ne JTAG) &amp;&amp; traceModeSerial) || traceModeParallel)}`" desc="Clock that operates this block." canBeEmpty="`${!traceModeSerial &amp;&amp; !traceModeParallel}`" >
       <Constraint type="ACCEPT" targetLocation="peri\[\d+\](\.group\[\d+\])?\.div_.*" valid="true" >
@@ -214,6 +217,7 @@
   </Parameters>
 
   <DRCs>
+    <DRC type="INFO" text="Serial Trace (SWO) is not supported on this device. Disable 'Trace Mode - Serial' and remove the SWO pin and Trace Clock connections." condition="`${serialTraceUnsupported &amp;&amp; traceModeSerial}`" />
   </DRCs>
 
   <ConfigFirmware>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<View xmlns="http://cypress.com/xsd/cystudioview_v2">
+  <Wounding location="chipresourcewoundings.xml"/>
+  <CustomData location="clock_data.cydata"/>
+</View>

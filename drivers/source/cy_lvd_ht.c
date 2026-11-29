@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_lvd_ht.c
-* \version 1.20
+* \version 1.30
 *
 * The source code file for the LVD HT driver.
 *
@@ -38,8 +38,15 @@ extern "C" {
 * Function Name: Cy_LVD_HT_DeepSleepCallback
 ****************************************************************************//**
 *
-* When this function is registered by \ref Cy_SysPm_RegisterCallback - it
-* automatically enables the LVD after wake up from Deep-Sleep mode.
+* Deep Sleep callback of the LVD HT driver.
+*
+* The LVD configuration registers are retained in Deep Sleep, the LVDs
+* automatically return to their configured state after wakeup.
+* No action is required from this callback. An LVD that
+* must operate during Deep Sleep is configured by \ref Cy_LVD_HT_DeepSleepEnable.
+*
+* \note This function performs no action and is retained for backward
+* compatibility.
 *
 * \param callbackParams The pointer to the callback parameters structure,
 * see \ref cy_stc_syspm_callback_params_t.
@@ -61,11 +68,7 @@ cy_en_syspm_status_t Cy_LVD_HT_DeepSleepCallback(cy_stc_syspm_callback_params_t 
             case CY_SYSPM_CHECK_READY:
             case CY_SYSPM_CHECK_FAIL:
             case CY_SYSPM_BEFORE_TRANSITION:
-                break;
-
             case CY_SYSPM_AFTER_TRANSITION:
-                Cy_LVD_HT_Enable(CY_LVD_HT_SELECT_LVD_1);
-                Cy_LVD_HT_Enable(CY_LVD_HT_SELECT_LVD_2);
                 break;
 
             default:

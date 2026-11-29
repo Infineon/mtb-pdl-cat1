@@ -1,33 +1,28 @@
-# MTB CAT1 Peripheral Driver Library v3.25.0
+# MTB CAT1 Peripheral Driver Library v3.26.0
 
 Please refer to the [README.md](./README.md) and the
 [PDL API Reference Manual](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/index.html)
 for a complete description of the Peripheral Driver Library.
 
 ## Implementation Details
-* CAT1A: Added new TRAVEO&trade; T2G Body Entry QFN-48 MPNs: CYT2B62BAE, CYT2B62BAS, CYT2B62DAE, and CYT2B62DAS (CYT2B6, 576 KB flash), and CYT2B72BAE, CYT2B72BAS, CYT2B72DAE, and CYT2B72DAS (CYT2B7, 1088 KB flash).
-* CAT1A: Added the tviibe512k_config.h device configuration header with the correct number of DMAC channels (CPUSS_DMAC_CH_NR = 2) for TRAVEO&trade; T2G Body Entry CYT2B6 devices. The existing CYT2B63, CYT2B64, and CYT2B65 device headers now include tviibe512k_config.h instead of tviibe1m_config.h (CPUSS_DMAC_CH_NR changed from 4 to 2).
-* CAT1A: Regenerated the TRAVEO&trade; T2G Body Entry device configuration headers. The unused CPUSS_FLASHC_PRESENT and SRSS_NUM_TOTAL_PLL macros were removed from tviibe1m_config.h and tviibe2m_config.h (CPUSS_FLASHC_PRESENT is still defined as 1 by cy_device.h), PROT_START and PROT_END were added to the protection-region enumerations, and CY_GPIO_PACKAGE_LGA was added to the GPIO package-type enumeration.
-* CAT1A: Regenerated the TRAVEO&trade; T2G Body Entry SVD files (tviibe1m.svd, tviibe2m.svd, tviibe4m.svd). The register map is unchanged; register properties are now inherited from device-level defaults, and the write behavior (oneToClear, oneToSet) of interrupt and status registers is described for debuggers.
-* CAT1B: Fixed HPPASS register descriptions in psc3.svd and cyip_hppass.h (typo, and CLK_CSG cycle count in the timing example).
+
 
 ## Personality Changes
 * Updated Personalities:
   * platform:
-    * pin-4.0.cypersonality (Added DRC to avoid different pin versions on the same port)
-    * tickclk-3.0.cypersonality (Fixed the generated CPU guard so that SysTick is initialized on the CM4 core of TRAVEO&trade; T2G Body Entry devices)
+    * ilo-4.0.cypersonality (Added read of ILO accuary from device-db clock data)
+    * imo-4.0.cypersonality (Added read of IMO accuary from device-db clock data)
+    * debug-2.0.cypersonality (Removed the unsupported Serial Trace (SWO) option for XMC7100, XMC7200, TRAVEO&trade; T2G Body High, and TRAVEO&trade; T2G Cluster devices)
+* New personality versions:
   * peripheral:
-    * pwm_v2-1.0.cypersonality (Fixed typo errors)
-    * lin-1.1.cypersonality (Hide LIN enable signals when no valid pin connection exists)
-    * eth-1.0.cypersonality (Added RGMII configuration for CYT4DN Ethernet instance 0; added RTL8211FI, DP83848VV, and LAN8720A PHY selection support)
+     * hppass_sar_seq_grp-3.0.cypersonality (Fixed the minimum HPPASS SAR Sample Timer requirement for AROUTE/GPIO muxed channels being calculated too low; the warning is no longer shown when the muxed channel selection is fixed and does not switch)
+     * hppass_sar_mux_sampler-2.0.cypersonality (Added internal support for detecting a fixed, non-switching muxed channel selection, used by hppass_sar_seq_grp-3.0.cypersonality)
+
 
 ## Updated Drivers
 
-* [ETHIF 1.60](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/group__group__ethif.html) (Fixed RX buffer exhaustion handling and added RX error notification and queue recovery support.)
-* [SCB 3.70](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/group__group__scb.html) (Added EZI2C hardware EZ mode APIs and fixed the EZI2C Deep Sleep wake-from-sleep defect.)
-* [GPIO 1.150](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/group__group__gpio.html) (Fixed the port initialization order in Cy_GPIO_Port_Init().)
-* [SMIF 2.150](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/group__group__smif.html) (Changed the type of the memSize member of cy_stc_smif_hbmem_device_config_t to uint32_t.)
-* [SYSCLK 3.190](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/group__group__sysclk.html) (Fixed the PLL400M frequency calculation for CAT1C devices.)
+* [LVD HT 1.30](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/group__group__lvd__ht.html)
+
 
 ## Known Issues
 
@@ -56,16 +51,7 @@ for a complete description of the Peripheral Driver Library.
 
 
 ## Defect Fixes
-
-* CYT2B CM0+ IAR linker: Fixed .cy_sharedmem placement to use application SRAM instead of SROM-reserved SRAM, consistent with GCC_ARM and ARM. This addresses a HardFault during runtime initialization when the Flash/SROM driver is linked. The fix is delivered in the linker script templates of mtb-template-cat1 v1.13.0 and in the BSPs generated from it.
-* TRAVEO&trade; T2G Body Entry CM0+ startup (system_psoc6_cm0plus.c): Fixed PrepareSystemCallInfrastructure() being removed from the image by GCC 14. The SROM vector table was read through a constant pointer to address 0, so the IRQ0/IRQ1 SROM system call handlers were not installed and Flash/SROM API calls from the CM0+ and CM4 cores were not serviced. The fix is delivered in the startup templates of mtb-template-cat1 v1.13.0 and in the BSPs generated from it.
-* ETHIF: Fixed invalid RX buffer access when no free receive buffers are available. Added an RX error callback and Cy_ETHIF_RxErrorResetAndRecover() for RX queue recovery after buffer exhaustion or overrun, with automatic recovery when no RX error callback is registered.
-* SCB EZI2C: Fixed a Deep Sleep wake-from-sleep defect where an EZI2C slave configured with enableWakeFromSleep only enabled EC_AM_MODE, so the data phase was serviced by CPU-clocked EZ logic; a CPU EZ_DATA read then conflicted with the external access and returned 0xFF (INTR_RX.BLOCKED). The EZI2C block now stays internally clocked in Active/Sleep, and the Deep Sleep callback (Cy_SCB_EZI2C_DeepSleepCallback) enables EC_OP_MODE, EZ_MODE, and BLOCK before the Deep Sleep transition and clears them after wake, so the whole EZ transfer is serviced on the external clock during Deep Sleep. Applies to all CAT1 devices.
-* GPIO: Fixed the port initialization order in Cy_GPIO_Port_Init(). HSIOM routing was applied after GPIO_PRT_CFG, so a pin with an output driver was briefly driven low as a GPIO before being routed to its peripheral, which produced a glitch on the line. The HSIOM registers are now written first, as in Cy_GPIO_Pin_Init().
-* SMIF: Fixed the "enumerated type mixed with another type" warning reported by the IAR compiler for the generated HyperBus memory configuration code. The memSize member of cy_stc_smif_hbmem_device_config_t is now uint32_t; use values from cy_en_device_size_t to initialize it.
-* SYSCLK: Fixed Cy_SysClk_Pll400MGetFrequency() on CAT1C devices, which always applied the fractional divider even when the fractional mode (FRAC_EN) was disabled.
-* SYSCLK / CAT1A device support: Fixed MISRA C-2012 violations (Rules 8.4, 10.4 and 20.9) reported for TRAVEO&trade; T2G Body Entry devices without PLL400M (for example CYT2B72DAE).
-* Fixed the tickclk-3.0 personality CPU guard so that SysTick is initialized on the CM4 core of TRAVEO&trade; T2G Body Entry devices.
+* PSOC 6: Cy_PDL_Init() applies the errata fix to avoid wake-up failure and/or an unexpected reset after the device enters Deep Sleep power mode.
 
 See the Changelog section of each Driver in the [PDL API Reference](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/modules.html) for all fixes and updates.
 
@@ -75,14 +61,14 @@ This version of PDL was validated for compatibility with the following Software 
 
 | Software and Tools                                                            | Version      |
 | :---                                                                          | :----        |
-| ModusToolbox&trade;                                                           | 3.8.0        |
+| ModusToolbox&trade;                                                           | 3.9.0        |
 | [Infineon Core Library](https://github.com/Infineon/core-lib)                 | 1.8.0        |
-| [Device Database](https://github.com/Infineon/device-db)                      | 4.41.0       |
-| CMSIS                                                                         | 6.1.0        |
+| [Device Database](https://github.com/Infineon/device-db)                      | 4.42.0       |
+| CMSIS                                                                         | 6.1.1        |
 | GCC Compiler                                                                  | 14.2.1       |
 | IAR Compiler                                                                  | 9.50.2       |
 | ARM Compiler 6                                                                | 6.22.0       |
-| FreeRTOS                                                                      | 10.6.202     |
+| FreeRTOS                                                                      | 10.6.203     |
 
 ## More information
 
